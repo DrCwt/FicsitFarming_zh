@@ -1,0 +1,8 @@
+# 统一换行，二进制不进文本处理
+* text=auto eol=lf
+*.pak   binary
+*.zip   binary
+*.png   binary
+*.locres binary
+*.dll   binary
+*.exe   binary
