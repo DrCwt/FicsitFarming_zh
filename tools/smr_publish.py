@@ -56,7 +56,7 @@ def gql(query, token, variables=None, timeout=90):
     body = json.dumps({"query": query, "variables": variables or {}}).encode()
     req = urllib.request.Request(API, data=body, headers={
         "Content-Type": "application/json", "User-Agent": "smr-publish",
-        "Authorization": "Bearer " + token})
+        "Authorization": token})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             payload = json.loads(r.read().decode())
@@ -92,7 +92,7 @@ def upload_part(token, mod_id, version_id, part, filename):
 
     req = urllib.request.Request(API, data=body, headers={
         "Content-Type": "multipart/form-data; boundary=" + boundary,
-        "User-Agent": "smr-publish", "Authorization": "Bearer " + token})
+        "User-Agent": "smr-publish", "Authorization": token})
     with urllib.request.urlopen(req, timeout=900) as r:
         payload = json.loads(r.read().decode())
     if payload.get("errors"):
@@ -165,8 +165,8 @@ def cmd_upload(token, args):
     print("version", version_id)
 
     size = os.path.getsize(args.zip)
-    print("uploading %d bytes (%s) as part 0" % (size, args.zip))
-    print(upload_part(token, mod_id, version_id, 0, args.zip))
+    print("uploading %d bytes (%s) as part 1" % (size, args.zip))
+    print(upload_part(token, mod_id, version_id, 1, args.zip))
 
     changelog = ""
     if args.changelog_file:
