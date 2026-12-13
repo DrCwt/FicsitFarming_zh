@@ -1,0 +1,21 @@
+# 构建目录与中间产物
+build/
+extract/
+verify/
+dist/
+alpakit_src/
+smlref/
+template/
+
+# 第三方二进制与凭据
+tools/repak/
+tools/oodleue/
+tools/repak.zip
+tools/oodleue.zip
+*.dll
+*.exe
+
+# 杂项
+*.log
+Thumbs.db
+.DS_Store

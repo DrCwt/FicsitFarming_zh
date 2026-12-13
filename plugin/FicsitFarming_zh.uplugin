@@ -1,0 +1,33 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"SemVersion": "1.0.0",
+	"FriendlyName": "Ficsit Farming 简体中文",
+	"Description": "Ficsit Farming 的简体中文语言包：覆盖 zh-Hans 语言资源，314 条文本全量翻译，不修改原模组任何文件。",
+	"Category": "Modding",
+	"CreatedBy": "lead",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Plugins": [
+		{
+			"Name": "SML",
+			"SemVersion": "^3.12.0",
+			"Enabled": true
+		},
+		{
+			"Name": "FicsitFarming",
+			"SemVersion": "^2026.4.4",
+			"Enabled": true
+		}
+	],
+	"AcceptsAnyRemoteVersion": false,
+	"GameVersion": ">=520140",
+	"GameFeature": true
+}
