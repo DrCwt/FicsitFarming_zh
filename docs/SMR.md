@@ -56,6 +56,32 @@ Logo：上传 `plugin/Resources/Icon128.png`（128×128，SMR 会自己缩放）
 源码与构建脚本：https://github.com/DrCwt/FicsitFarming_zh
 ```
 
+## 2.5 必填：人工智能使用描述 / 网络使用描述
+
+SMR 把这两个披露放在 **Mod 级**（不是版本级），字段为空时版本表单会报必填：
+
+```
+Mod.ai_use_disclosure     : AIUseDisclosureInfo { disclosure_type: AIUseDisclosureType, message: String }
+Mod.network_use_disclosure: String
+AIUseDisclosureType = no_ai_usage | ai_usage | runtime_ai_usage
+```
+
+选 **`ai_usage`**（开发阶段使用 AI，运行时不用），message 填：
+
+```
+Translation strings were drafted with a large language model (DeepSeek) and then
+reviewed and corrected by hand against the in-game UI. The plugin distribution
+itself is a generated .locres language file packaged with repak; no code is
+executed beyond SML loading the pak. No AI is involved at runtime — the mod only
+swaps text and makes no network requests.
+```
+
+网络使用描述填：
+
+```
+This mod makes no network requests. It only ships a local .locres language file.
+```
+
 ## 3. 建完页面后：发版本
 
 页面右侧 `New Version`：
