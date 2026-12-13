@@ -116,3 +116,21 @@ SMR 期望的 zip 布局来自 Alpakit。若提示 `invalid archive` / `no plugi
 2. F12 → Application → Local Storage → `https://ficsit.app`，找存 JWT 的键（通常是 `jwt` / `token` / `Authorization`），复制值；
 3. 在会话里粘给我，或自己写进 `%TEMP%\dsh-gh\smr-token`；
 4. 我跑 `python tools/smr_publish.py` 完成建页 + 上传 + finalize，之后每次更新也只跑一条命令。
+---
+
+## 2026-12-13 命令行重试结论（版本仍不落库）
+
+按官方 GraphQL 流程，用令牌裸鉴权（`Authorization: <token>`，不能加 `Bearer`）重试三轮：
+
+| 步骤 | 结果 |
+| --- | --- |
+| `getMe` | `<SMR_USER_ID> / DrCwt` |
+| `createVersion` | 返回 version id（`9ZnJB2P6TTouqG`、`BsP7n4sPMvQcGL`、`4r8MZxL7nD79Cx`） |
+| `uploadVersionPart`（part 从 1 开始） | `true` |
+| `finalizeCreateVersion` | `true` |
+| `getVersion(versionId)` | `ent: version not found` |
+| `getMod.versions` / `last_version_date` | `[]` / `0001-01-01T00:00:00Z` |
+
+结论：API 链路本身通，问题在服务端 finalize 的存储搬迁环节——网页端报 `S3 CopyObject 403 SignatureDoesNotMatch`（RequestID `6138cb0bdad1e439`、`1ff64ce98d392c19`，bucket `ficsit-app-7559575946-lqsx5`），走 API 时该错误被吞掉、版本被静默回滚。上传包本身无需再改。
+
+报告材料：上述 RequestID，加上「API finalize 返回 true 但 getVersion not found」即可复现。
