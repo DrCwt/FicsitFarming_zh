@@ -1,5 +1,19 @@
 # 事故记录：提交者被错误归属到他人账号
 
+## 账号事实（提交前照抄此处，勿再手写猜）
+
+| 项 | 值 | 来源 |
+| --- | --- | --- |
+| 登录名 | `DrCwt` | `GET /api.github.com/user` |
+| 数字 ID | `<ID>` | 同上；提交与 attribution 的唯一判定依据 |
+| 主邮箱 | `<REDACTED_EMAIL>`（已验证，用于登录与通知） | GitHub → 设置 → 电子邮件 |
+| noreply 地址（当前唯一正确形式） | `<ID>+DrCwt@users.noreply.github.com` | GitHub 设置页「保持我的电子邮件地址私密」说明文字原文 |
+| 「保持我的电子邮件地址私密」开关 | 关闭 | 同上；即使关闭，用 noreply 提交也不会暴露 QQ 邮箱，只是作者显示为 DrCwt |
+| 仓库本地 `user.name` / `user.email` | `DrCwt` / 上面那个 noreply | `git config --local` |
+
+提交身份只用表格第二行拼出的 noreply，或直接 `<REDACTED_EMAIL>`（已验证主邮箱，同样归属正确）；**任何形如 `<数字>+DrCwt@...` 的地址，数字必须是 `<ID>`**。
+
+
 - 日期：2026-12-13
 - 影响范围：本仓库全部 9 个提交的作者/提交者字段（代码内容、树对象、二进制附件均未受影响）
 - 状态：已修复并推送；GitHub Contributors 侧栏的统计缓存待其自行刷新
