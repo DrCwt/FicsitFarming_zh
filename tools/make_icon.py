@@ -3,7 +3,8 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = r"plugin/Resources/Icon128.png"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                   "plugin", "Resources", "Icon128.png")
 S = 128
 BG = (32, 36, 44, 255)        # 深板岩灰
 ACCENT = (240, 154, 52, 255)  # Ficsit 橙
